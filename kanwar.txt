@@ -1,0 +1,30 @@
+
+To build images of project_services and other dependent services  and push to docker hub
+ mvn spring-boot:build-image -DdockerPassword=<your-docker-account-password>
+ replaced
+ mvn spring-boot:build-image -DskipTests -DdockerPassword=helllo
+
+
+
+ To make k8s Kind Cluster
+./k8s/kind/create-kind-cluster.sh
+
+
+To make pods/container of infrastructure folder  in your Kind cluster
+kubectl apply -f k8s/manifests/infrastructure
+
+
+To make pods/container of applications folder  in your Kind cluster
+kubectl apply -f k8s/manifests/applications
+
+
+To Access the API Gateway service outside the Kind cluster
+kubectl port-forward svc/gateway-service 9000:9000
+
+
+To Access the Keycloak Admin Console
+kubectl port-forward svc/keycloak 8080:8080
+
+To Access the Grafana Dashboards
+kubectl port-forward svc/grafana 3000:3000
+
